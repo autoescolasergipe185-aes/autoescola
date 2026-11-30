@@ -14,7 +14,7 @@
         gtag('config', 'G-BKB3RV17RP');
     </script>
     
-    <title>Auto Escola Sergipe - Conquiste sua CNH</title>
+    <title>Auto Escola Sergipe - Conquiste sua CNH | Desde 1976</title>
     <!-- FontAwesome para ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -28,6 +28,7 @@
             --primary: #FFD700;
             --primary-hover: #E6C200;
             --secondary: #1E293B;
+            --dark-slate: #0F172A;
             --text-dark: #0F172A;
             --text-light: #64748B;
             --bg-light: #F8FAFC;
@@ -35,11 +36,10 @@
             --whatsapp: #25D366;
             --whatsapp-hover: #20BA5A;
             --transition: all 0.3s ease;
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
             --radius: 12px;
         }
 
-        /* CORRIGIDO: de "- {" para "* {" */
         * {
             margin: 0;
             padding: 0;
@@ -87,9 +87,9 @@
         .section-subtitle {
             text-align: center;
             color: var(--text-light);
-            max-width: 600px;
+            max-width: 650px;
             margin: 0 auto 50px auto;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
         }
 
         .btn {
@@ -97,7 +97,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 12px 20px;
+            padding: 14px 24px;
             border-radius: var(--radius);
             font-weight: 600;
             text-decoration: none;
@@ -111,11 +111,21 @@
             background-color: var(--primary);
             color: var(--secondary);
             font-size: 0.95rem;
-            white-space: nowrap;
         }
 
         .btn-primary:hover {
             background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dark-slate);
             transform: translateY(-2px);
         }
 
@@ -124,42 +134,28 @@
             color: white;
             font-size: 1.1rem;
             padding: 18px 32px;
-            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
         }
 
         .btn-whatsapp:hover {
             background-color: var(--whatsapp-hover);
             transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
         }
 
-        /* --- ESTILO DO BOTÃO VER MAIS AVALIAÇÕES --- */
-        .reviews-more {
+        /* --- BARRA TOPO DE CONFIANÇA --- */
+        .top-bar {
+            background-color: var(--dark-slate);
+            color: #E2E8F0;
+            font-size: 0.82rem;
+            padding: 8px 0;
             text-align: center;
-            margin-top: 40px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.15);
         }
 
-        .btn-outline-reviews {
-            background-color: transparent;
-            color: var(--secondary);
-            border: 2px solid var(--secondary);
-            font-size: 1rem;
-            padding: 12px 24px;
-            font-weight: 600;
-        }
-
-        .btn-outline-reviews i {
-            color: #4285F4;
-        }
-
-        .btn-outline-reviews:hover {
-            background-color: var(--secondary);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline-reviews:hover i {
+        .top-bar span {
             color: var(--primary);
+            font-weight: 600;
         }
 
         /* --- CABEÇALHO --- */
@@ -169,7 +165,7 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            min-height: 80px;
+            min-height: 76px;
             display: flex;
             align-items: center;
         }
@@ -178,12 +174,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
+            gap: 16px;
             width: 100%;
         }
 
         .logo {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
             color: var(--secondary);
             text-decoration: none;
@@ -194,7 +190,7 @@
         }
 
         .logo-img {
-            height: 48px;
+            height: 46px;
             width: auto;
             object-fit: contain;
             border-radius: 4px;
@@ -204,14 +200,13 @@
             display: flex;
             align-items: center;
             gap: 20px;
-            flex-wrap: wrap;
         }
 
         nav a {
             text-decoration: none;
             color: var(--secondary);
             font-weight: 500;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             transition: var(--transition);
             white-space: nowrap;
         }
@@ -220,11 +215,22 @@
             color: #B45309;
         }
 
+        /* Botão Menu Hambúrguer Mobile */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            cursor: pointer;
+            padding: 6px;
+        }
+
         /* --- SEÇÃO HERO --- */
         .hero {
             background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
             color: white;
-            padding: 100px 0;
+            padding: 85px 0;
             position: relative;
             overflow: hidden;
         }
@@ -243,16 +249,30 @@
         }
 
         .hero-content {
-            max-width: 650px;
+            max-width: 720px;
             position: relative;
             z-index: 2;
         }
 
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
         .hero h1 {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 800;
             line-height: 1.2;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .hero h1 span {
@@ -260,15 +280,34 @@
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
+            color: #CBD5E1;
+            margin-bottom: 32px;
+        }
+
+        .hero-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 28px;
+            font-size: 0.9rem;
             color: #94A3B8;
-            margin-bottom: 40px;
+        }
+
+        .hero-highlights span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-highlights i {
+            color: var(--primary);
         }
 
         /* --- GALERIA DE APROVADOS --- */
         .aprovados-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 24px;
         }
 
@@ -288,25 +327,27 @@
             width: 100%;
             height: 360px;
             object-fit: cover;
+            object-position: top center;
             background-color: #E2E8F0;
             display: block;
         }
 
         .aprovado-info {
-            padding: 20px;
+            padding: 22px;
             text-align: center;
         }
 
         .aprovado-info h3 {
             font-size: 1.1rem;
             color: var(--secondary);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .aprovado-info p {
             color: var(--text-light);
             font-size: 0.9rem;
-            font-weight: 500;
+            font-weight: 400;
+            font-style: italic;
         }
 
         .badge-status {
@@ -314,10 +355,10 @@
             color: #15803D;
             padding: 4px 12px;
             border-radius: 50px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             display: inline-block;
             margin-bottom: 10px;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         /* --- AVALIAÇÕES GOOGLE --- */
@@ -333,7 +374,7 @@
 
         .review-card {
             background: var(--bg-light);
-            padding: 24px;
+            padding: 26px;
             border-radius: var(--radius);
             border: 1px solid #E2E8F0;
         }
@@ -341,13 +382,13 @@
         .review-header {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             margin-bottom: 16px;
         }
 
         .review-avatar {
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             background-color: var(--secondary);
             color: white;
@@ -374,50 +415,133 @@
             font-size: 0.95rem;
         }
 
-        /* --- CATEGORIAS --- */
-        .categorias-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 24px;
+        .reviews-more {
+            text-align: center;
+            margin-top: 36px;
         }
 
-        .categoria-card {
+        .btn-outline-reviews {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            font-size: 0.98rem;
+            padding: 12px 24px;
+            font-weight: 600;
+        }
+
+        .btn-outline-reviews i {
+            color: #4285F4;
+        }
+
+        .btn-outline-reviews:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-reviews:hover i {
+            color: var(--primary);
+        }
+
+        /* --- PLANOS E PACOTES (NOVO) --- */
+        .planos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .plano-card {
             background: var(--bg-white);
             border-radius: var(--radius);
-            padding: 36px 24px;
-            text-align: center;
+            padding: 34px 26px;
             box-shadow: var(--shadow);
+            border: 2px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
             transition: var(--transition);
-            border-top: 4px solid transparent;
         }
 
-        .categoria-card:hover {
-            border-top-color: var(--primary);
-            transform: translateY(-5px);
+        .plano-card:hover {
+            transform: translateY(-6px);
         }
 
-        .categoria-icon {
-            width: 70px;
-            height: 70px;
+        .plano-card.destaque {
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.2);
+        }
+
+        .plano-tag {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: var(--secondary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 16px;
+            border-radius: 50px;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .plano-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .plano-icon {
+            width: 60px;
+            height: 60px;
             background-color: #FEF08A;
             color: #A16207;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.8rem;
-            margin: 0 auto 24px auto;
+            font-size: 1.5rem;
+            margin: 0 auto 16px auto;
         }
 
-        .categoria-card h3 {
-            font-size: 1.25rem;
+        .plano-header h3 {
+            font-size: 1.3rem;
             color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .plano-header p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .plano-lista {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .plano-lista li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--text-dark);
             margin-bottom: 12px;
         }
 
-        .categoria-card p {
-            color: var(--text-light);
-            font-size: 0.95rem;
+        .plano-lista i {
+            color: #16A34A;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .plano-card .btn {
+            width: 100%;
         }
 
         /* --- DIFERENCIAIS --- */
@@ -454,8 +578,8 @@
         }
 
         .dif-text p {
-            color: #94A3B8;
-            font-size: 0.95rem;
+            color: #CBD5E1;
+            font-size: 0.94rem;
         }
 
         /* --- FAQ --- */
@@ -504,6 +628,29 @@
 
         .faq-item.active .faq-icon {
             transform: rotate(180deg);
+        }
+
+        /* --- BANNER CTA DE URGÊNCIA (NOVO) --- */
+        .cta-banner {
+            background: linear-gradient(135deg, #FFD700 0%, #F59E0B 100%);
+            color: var(--dark-slate);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cta-banner h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--dark-slate);
+        }
+
+        .cta-banner p {
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 28px auto;
+            color: #1E293B;
+            font-weight: 500;
         }
 
         /* --- MAPA E LOCALIZAÇÃO --- */
@@ -602,22 +749,22 @@
             line-height: 1.4;
         }
 
-        /* --- WHATSAPP FLUTUANTE --- */
+        /* --- WHATSAPP FLUTUANTE DESKTOP --- */
         .whatsapp-float {
             position: fixed;
             bottom: 24px;
             right: 24px;
             background-color: var(--whatsapp);
             color: white;
-            width: 58px;
-            height: 58px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
+            font-size: 30px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            z-index: 9999;
+            z-index: 9998;
             transition: var(--transition);
             text-decoration: none;
         }
@@ -627,46 +774,98 @@
             transform: scale(1.1);
         }
 
+        /* --- BARRA FIXA DE CONVERSÃO MOBILE (NOVO) --- */
+        .mobile-sticky-cta {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-white);
+            padding: 10px 16px;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.12);
+            z-index: 9999;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .mobile-sticky-cta a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background-color: var(--whatsapp);
+            color: white;
+            font-weight: 700;
+            font-size: 0.98rem;
+            padding: 13px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+        }
+
         /* --- RESPONSIVIDADE (TABLETS E CELULARES) --- */
         @media (max-width: 992px) {
-            header .btn { display: none; }
-            nav { gap: 12px; }
-            nav a { font-size: 0.85rem; }
+            header .btn-primary { display: none; }
+            .menu-toggle { display: block; }
+            
+            nav {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-white);
+                flex-direction: column;
+                padding: 20px;
+                gap: 16px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                border-top: 1px solid #E2E8F0;
+            }
+
+            nav.active {
+                display: flex;
+            }
         }
 
         @media (max-width: 768px) {
+            body {
+                padding-bottom: 68px; /* Espaço para a barra fixa inferior */
+            }
+            .top-bar {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
             .section {
-                padding: 50px 0;
-            }
-            header {
-                min-height: 70px;
-            }
-            header .container {
-                justify-content: center;
+                padding: 55px 0;
             }
             .logo {
-                font-size: 1.1rem;
+                font-size: 1.08rem;
             }
             .logo-img {
-                height: 40px;
+                height: 38px;
             }
-            nav { display: none; }
-            
             .hero {
-                padding: 60px 0;
+                padding: 55px 0;
                 text-align: center;
             }
             .hero::before {
                 width: 100%;
                 transform: none;
             }
+            .hero-badge {
+                font-size: 0.78rem;
+            }
             .hero h1 { 
                 font-size: 1.85rem; 
-                margin-bottom: 16px;
             }
             .hero p {
                 font-size: 1rem;
-                margin-bottom: 28px;
+            }
+            .hero-highlights {
+                justify-content: center;
+                gap: 12px;
+                font-size: 0.85rem;
             }
             .btn-whatsapp {
                 width: 100%;
@@ -675,7 +874,7 @@
             }
             .btn-outline-reviews {
                 width: 100%;
-                font-size: 0.95rem;
+                font-size: 0.92rem;
             }
             .section-title { 
                 font-size: 1.65rem; 
@@ -685,22 +884,32 @@
                 margin-bottom: 32px;
             }
             .aprovado-img {
-                height: 300px;
+                height: 310px;
+            }
+            .cta-banner h2 {
+                font-size: 1.6rem;
+            }
+            .cta-banner p {
+                font-size: 0.98rem;
             }
             .map-wrapper {
                 height: 300px;
             }
             .whatsapp-float {
-                bottom: 18px;
-                right: 18px;
-                width: 52px;
-                height: 52px;
-                font-size: 26px;
+                display: none; /* Substituído pela barra fixa inferior no mobile */
+            }
+            .mobile-sticky-cta {
+                display: block;
             }
         }
     </style>
 </head>
 <body>
+
+    <!-- BARRA DE AUTORIDADE NO TOPO -->
+    <div class="top-bar">
+        <span>Tradição desde 1976</span> • Credenciada DETRAN-SP • Av. da Barreira Grande, 2450 - Vila Bancária / Zona Leste
+    </div>
 
     <!-- 1. CABEÇALHO -->
     <header>
@@ -709,15 +918,20 @@
                 <img src="logo.png" alt="Auto Escola Sergipe" class="logo-img">
                 Auto Escola Sergipe
             </a>
-            <nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav id="navMenu">
                 <a href="#">Início</a>
                 <a href="#aprovados">Aprovados</a>
                 <a href="#depoimentos">Depoimentos</a>
-                <a href="#servicos">Categorias</a>
+                <a href="#planos">Planos e Serviços</a>
                 <a href="#diferenciais">Diferenciais</a>
                 <a href="#faq">Dúvidas</a>
             </nav>
-            <a href="contato.html" class="btn btn-primary">Fale Conosco</a>
+            <a href="https://wa.me/5511969385261?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" class="btn btn-primary">
+                <i class="fa-brands fa-whatsapp"></i> Fale Conosco
+            </a>
         </div>
     </header>
 
@@ -725,11 +939,19 @@
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Conquiste sua Liberdade: Tire sua CNH na <span>Auto Escola Sergipe</span> com quem mais aprova!</h1>
-                <p>Instrutores pacientes, frota moderna e parcelamento facilitado para você pilotar ou dirigir sem medo.</p>
-                <a href="contato.html" class="btn btn-whatsapp">
-                    <i class="fa-brands fa-whatsapp"></i> Quero Começar Minha CNH pelo WhatsApp
+                <div class="hero-badge">
+                    <i class="fa-solid fa-star"></i> Nota Máxima no Google • Desde 1976 na Vila Bancária
+                </div>
+                <h1>Tire sua CNH na Zona Leste com <span>Entrada Facilitada</span> e quem mais aprova!</h1>
+                <p>Instrutores pacientes (elogiados no Google), frota moderna com ar-condicionado e acompanhamento completo até você pegar sua habilitação na mão.</p>
+                <a href="https://wa.me/5511969385261?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20simular%20os%20valores%20para%20tirar%20minha%20CNH." target="_blank" class="btn btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Simular Valores no WhatsApp Agora
                 </a>
+                <div class="hero-highlights">
+                    <span><i class="fa-solid fa-circle-check"></i> Até 3x sem juros no cartão</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Início rápido no processo</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Sem taxas ocultas</span>
+                </div>
             </div>
         </div>
     </section>
@@ -738,36 +960,34 @@
     <section id="aprovados" class="section">
         <div class="container">
             <h2 class="section-title">Nossos <span>Aprovados</span></h2>
-            <p class="section-subtitle">A sua foto segurando a PPD também vai estar aqui! Veja quem confiou e conquistou a habilitação recentemente.</p>
+            <p class="section-subtitle">A sua foto segurando a PPD também vai estar aqui! Veja quem confiou na nossa equipe e conquistou a habilitação.</p>
             
             <div class="aprovados-grid">
                 <!-- Card Aluno 1 -->
                 <div class="aprovado-card">
-                    <img src="amanda carvalho.jpeg" alt="Aluno Aprovado" class="aprovado-img">
+                    <img src="amanda carvalho.jpeg" alt="Amanda Carvalho Aprovada" class="aprovado-img">
                     <div class="aprovado-info">
-                        <span class="badge-status">APROVADO!!</span>
+                        <span class="badge-status">APROVADA!!</span>
                         <h3>Amanda Carvalho</h3>
-                        <p>"Minha experiência foi simplesmente maravilhoso! Desde o atendimento, agendamentos e tudo mais na recepção com a Paloma.
-Quanto ao instrutor Junior sem palavras, excelente profissional, calmo, dá dicas, acredita mais na gente do que a gente mesmo. Rs
-Perfeitos!!! Obrigada por tudo!"</p>
+                        <p>"Minha experiência foi simplesmente maravilhosa! Desde o atendimento na recepção com a Paloma até o instrutor Junior, excelente profissional, calmo, dá dicas e acredita mais na gente do que a gente mesmo!"</p>
                     </div>
                 </div>
                 <!-- Card Aluno 2 -->
                 <div class="aprovado-card">
-                    <img src="kaique.jpeg" alt="Aluno Aprovado" class="aprovado-img">
+                    <img src="kaique.jpeg" alt="Kaique Silva Aprovado" class="aprovado-img">
                     <div class="aprovado-info">
                         <span class="badge-status">APROVADO!!</span>
                         <h3>Kaique Silva</h3>
-                        <p>"O time muito bom atencioso fiz minhas aulas com o André nota 10 explicou tudo certinho 👍👍"</p>
+                        <p>"O time muito bom e atencioso. Fiz minhas aulas com o André, nota 10, explicou tudo certinho!"</p>
                     </div>
                 </div>
                 <!-- Card Aluno 3 -->
                 <div class="aprovado-card">
-                    <img src="gustavo andrade.jpeg" alt="Aluno Aprovado" class="aprovado-img">
+                    <img src="gustavo andrade.jpeg" alt="Gustavo Andrade Aprovado" class="aprovado-img">
                     <div class="aprovado-info">
                         <span class="badge-status">APROVADO!!</span>
                         <h3>Gustavo Andrade</h3>
-                        <p>"Tive uma experiencia excelente, do atendimento ao exame. Não tive problemas para marcar as aulas e os exames, o instrutor Junior explicou tudo com calma e atenção aos detalhes."</p>
+                        <p>"Tive uma experiência excelente, do atendimento ao exame. Não tive problemas para marcar as aulas e os exames, o instrutor Junior explicou tudo com calma e atenção aos detalhes."</p>
                     </div>
                 </div>
             </div>
@@ -778,7 +998,7 @@ Perfeitos!!! Obrigada por tudo!"</p>
     <section id="depoimentos" class="section reviews">
         <div class="container">
             <h2 class="section-title">O que dizem no <span>Google</span></h2>
-            <p class="section-subtitle">Sua satisfação é nosso compromisso. Veja a nota e opinião de quem passou pelo nosso processo.</p>
+            <p class="section-subtitle">Quem faz aulas com a gente recomenda. Veja avaliações reais de alunos aprovados na Auto Escola Sergipe.</p>
             
             <div class="reviews-grid">
                 <!-- Review 1 -->
@@ -792,7 +1012,7 @@ Perfeitos!!! Obrigada por tudo!"</p>
                             </div>
                         </div>
                     </div>
-                    <p>"Ótimo preço. Autoescola Perfeita: excelente atendimento! O professor Júnior é muito competente e paciente. A atendente Paloma também foi muito atenciosa e prestativa durante todo o processo. Recomendo para quem está procurando um serviço de qualidade!"</p>
+                    <p>"Ótimo preço. Autoescola perfeita: excelente atendimento! O professor Júnior é muito competente e paciente. A atendente Paloma também foi muito atenciosa e prestativa durante todo o processo. Recomendo!"</p>
                 </div>
                 <!-- Review 2 -->
                 <div class="review-card">
@@ -816,27 +1036,72 @@ Perfeitos!!! Obrigada por tudo!"</p>
         </div>
     </section>
 
-    <!-- 5. CATEGORIAS E SERVIÇOS -->
-    <section id="servicos" class="section">
+    <!-- 5. PLANOS E SERVIÇOS (ESTRUTURA DE CONVERSÃO) -->
+    <section id="planos" class="section">
         <div class="container">
-            <h2 class="section-title">Nossos <span>Serviços</span></h2>
-            <p class="section-subtitle">Encontre o processo ideal para o seu momento de conquistar o trânsito.</p>
+            <h2 class="section-title">Escolha seu <span>Objetivo</span></h2>
+            <p class="section-subtitle">Clique na opção desejada para receber a tabela atualizada e condições de parcelamento direto no WhatsApp.</p>
             
-            <div class="categorias-grid">
-                <div class="categoria-card">
-                    <div class="categoria-icon"><i class="fa-solid fa-id-card"></i></div>
-                    <h3>1ª Habilitação</h3>
-                    <p>Processo completo para as categorias A (Moto), B (Carro) ou AB combinadas com alto índice de aprovação.</p>
+            <div class="planos-grid">
+                <!-- Plano 1: Categoria A ou B -->
+                <div class="plano-card">
+                    <div>
+                        <div class="plano-header">
+                            <div class="plano-icon"><i class="fa-solid fa-id-card"></i></div>
+                            <h3>1ª Habilitação (A ou B)</h3>
+                            <p>Somente Carro ou Somente Moto</p>
+                        </div>
+                        <ul class="plano-lista">
+                            <li><i class="fa-solid fa-check"></i> Abertura de processo e agendamento médico</li>
+                            <li><i class="fa-solid fa-check"></i> Curso teórico completo com suporte</li>
+                            <li><i class="fa-solid fa-check"></i> Aulas práticas em horários flexíveis</li>
+                            <li><i class="fa-solid fa-check"></i> Foco total em baliza e percurso do Detran</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/5511969385261?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20da%201%C2%AA%20Habilita%C3%A7%C3%A3o%20(Categoria%20A%20ou%20B)." target="_blank" class="btn btn-secondary">
+                        <i class="fa-brands fa-whatsapp"></i> Consultar Valor A ou B
+                    </a>
                 </div>
-                <div class="categoria-card">
-                    <div class="categoria-icon"><i class="fa-solid fa-plus"></i></div>
-                    <h3>Adição de Categoria</h3>
-                    <p>Já dirige carro e quer pilotar moto? Ou vice-versa? Adicione uma nova categoria de forma rápida.</p>
+
+                <!-- Plano 2: Combo AB (Destaque) -->
+                <div class="plano-card destaque">
+                    <span class="plano-tag">Mais Escolhido • Economia</span>
+                    <div>
+                        <div class="plano-header">
+                            <div class="plano-icon"><i class="fa-solid fa-award"></i></div>
+                            <h3>Combo Carro + Moto (AB)</h3>
+                            <p>Conquiste as duas categorias juntas</p>
+                        </div>
+                        <ul class="plano-lista">
+                            <li><i class="fa-solid fa-check"></i> Economia real comparado aos processos separados</li>
+                            <li><i class="fa-solid fa-check"></i> Apenas 1 curso teórico para ambas categorias</li>
+                            <li><i class="fa-solid fa-check"></i> Parcelamento facilitado e entrada reduzida</li>
+                            <li><i class="fa-solid fa-check"></i> Acompanhamento completo até a emissão da PPD</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/5511969385261?text=Ol%C3%A1!%20Quero%20saber%20a%20condi%C3%A7%C3%A3o%20promocional%20para%20o%20Combo%20AB%20(Carro%20e%20Moto)." target="_blank" class="btn btn-primary">
+                        <i class="fa-brands fa-whatsapp"></i> Quero Promoção Combo AB
+                    </a>
                 </div>
-                <div class="categoria-card">
-                    <div class="categoria-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                    <h3>Treinamento</h3>
-                    <p>Aulas práticas especiais focadas em quem já é habilitado, mas precisa perder o medo ou fobia do trânsito.</p>
+
+                <!-- Plano 3: Adição e Treinamento -->
+                <div class="plano-card">
+                    <div>
+                        <div class="plano-header">
+                            <div class="plano-icon"><i class="fa-solid fa-motorcycle"></i></div>
+                            <h3>Adição e Treinamento</h3>
+                            <p>Inclusão de categoria ou aulas avulsas</p>
+                        </div>
+                        <ul class="plano-lista">
+                            <li><i class="fa-solid fa-check"></i> Adição de Categoria A (Moto) ou B (Carro)</li>
+                            <li><i class="fa-solid fa-check"></i> Treinamento para habilitados perderem o medo</li>
+                            <li><i class="fa-solid fa-check"></i> Pacotes especiais de <strong>Moto Automática</strong></li>
+                            <li><i class="fa-solid fa-check"></i> Instrutores calmos e didática passo a passo</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/5511969385261?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Adi%C3%A7%C3%A3o%20de%20Categoria%20ou%20Aulas%20de%20Treinamento." target="_blank" class="btn btn-secondary">
+                        <i class="fa-brands fa-whatsapp"></i> Ver Pacotes e Valores
+                    </a>
                 </div>
             </div>
         </div>
@@ -846,35 +1111,35 @@ Perfeitos!!! Obrigada por tudo!"</p>
     <section id="diferenciais" class="section diferenciais">
         <div class="container">
             <h2 class="section-title">Por que Escolher a <span>Auto Escola Sergipe</span>?</h2>
-            <p class="section-subtitle" style="color: #94A3B8;">Estrutura planejada do início ao fim para garantir o seu sucesso.</p>
+            <p class="section-subtitle" style="color: #CBD5E1;">Mais de 45 anos formando motoristas seguros na Zona Leste de São Paulo.</p>
             
             <div class="diferenciais-grid">
                 <div class="dif-item">
                     <div class="dif-icon"><i class="fa-solid fa-car"></i></div>
                     <div class="dif-text">
                         <h3>Frota Renovada</h3>
-                        <p>Aulas com veículos novos equipados com ar-condicionado e direção hidráulica para o seu total conforto.</p>
+                        <p>Aulas em veículos modernos equipados com ar-condicionado e direção hidráulica para você aprender com conforto.</p>
                     </div>
                 </div>
                 <div class="dif-item">
-                    <div class="dif-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="dif-icon"><i class="fa-solid fa-user-check"></i></div>
                     <div class="dif-text">
-                        <h3>Alto Índice de Aprovação</h3>
-                        <p>Nossa metodologia foca exatamente nas maiores dificuldades avaliadas nos exames oficiais do Detran.</p>
+                        <h3>Instrutores Pacientes</h3>
+                        <p>Nossa equipe é referência em calma e didática. Nada de gritos ou pressão: ensinamos no seu ritmo até você ganhar confiança.</p>
                     </div>
                 </div>
                 <div class="dif-item">
                     <div class="dif-icon"><i class="fa-solid fa-clock"></i></div>
                     <div class="dif-text">
                         <h3>Horários Flexíveis</h3>
-                        <p>Cronogramas práticos adaptados à sua rotina profissional ou acadêmica: aulas de manhã, tarde, noite ou sábados.</p>
+                        <p>Agendamentos adaptados à sua rotina de trabalho ou faculdade: aulas de manhã, tarde, noite ou aos sábados.</p>
                     </div>
                 </div>
                 <div class="dif-item">
                     <div class="dif-icon"><i class="fa-solid fa-handshake"></i></div>
                     <div class="dif-text">
-                        <h3>Sem Taxas Ocultas</h3>
-                        <p>Transparência contratual absoluta. Você sabe exatamente o valor de taxas, aulas e exames desde o primeiro dia.</p>
+                        <h3>Transparência Total</h3>
+                        <p>Contrato claro desde o primeiro dia, sem surpresas ou taxas escondidas no meio do seu processo.</p>
                     </div>
                 </div>
             </div>
@@ -885,30 +1150,45 @@ Perfeitos!!! Obrigada por tudo!"</p>
     <section id="faq" class="section">
         <div class="container">
             <h2 class="section-title">Perguntas <span>Frequentes</span></h2>
-            <p class="section-subtitle">Tire suas dúvidas rápidas antes de iniciar a matrícula.</p>
+            <p class="section-subtitle">Tire suas dúvidas rápidas antes de iniciar sua matrícula.</p>
             
             <div class="faq-container">
                 <div class="faq-item">
                     <div class="faq-question">Quais os documentos necessários para começar? <i class="fa-solid fa-chevron-down faq-icon"></i></div>
-                    <div class="faq-answer">Para abrir o seu processo Renach, basta trazer RG, CPF (originais) e um comprovante de residência atualizado no seu nome ou de parentes de primeiro grau.</div>
+                    <div class="faq-answer">Para abrir o seu processo Renach, basta trazer RG, CPF (originais ou CNH digital/física em caso de adição) e um comprovante de residência atualizado no seu nome ou de parentes de primeiro grau.</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">Posso parcelar o valor do processo? <i class="fa-solid fa-chevron-down faq-icon"></i></div>
-                    <div class="faq-answer">Sim! Facilitamos o pagamento através de parcelamento no cartão de crédito em até 3x SEM JUROS!, condições especiais via Pix.</div>
+                    <div class="faq-answer">Sim! Facilitamos o pagamento com entrada reduzida e parcelamento no cartão de crédito em até 3x SEM JUROS, além de condições especiais para pagamento via Pix.</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">Quanto tempo demora para concluir todo o processo da CNH? <i class="fa-solid fa-chevron-down faq-icon"></i></div>
-                    <div class="faq-answer">Em média, o processo leva de 3 a 5 meses, dependendo diretamente da sua disponibilidade para agendamento das aulas teóricas, exame médico, simulador e aulas práticas.</div>
+                    <div class="faq-answer">Em média, o processo leva de 3 a 5 meses, dependendo diretamente da sua disponibilidade de horários para realizar o exame médico, aulas teóricas e aulas práticas.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Tenho medo de dirigir ou já reprovei em outra autoescola, vocês ajudam? <i class="fa-solid fa-chevron-down faq-icon"></i></div>
+                    <div class="faq-answer">Com certeza! Recebemos muitos alunos transferidos ou habilitados com insegurança. Nossos instrutores trabalham passo a passo nas suas dificuldades específicas até você dominar o veículo.</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 8. MAPA E LOCALIZAÇÃO (GOOGLE MAPS) -->
+    <!-- 8. BANNER DE CHAMADA PARA AÇÃO (URGÊNCIA) -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Pronto para conquistar sua habilitação?</h2>
+            <p>Vagas abertas para início imediato! Fale agora com a nossa equipe no WhatsApp, simule suas parcelas e garanta a condição deste mês.</p>
+            <a href="https://wa.me/5511969385261?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20garantir%20a%20condi%C3%A7%C3%A3o%20deste%20m%C3%AAs%20para%20minha%20CNH." target="_blank" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Falar com Atendente no WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- 9. MAPA E LOCALIZAÇÃO (GOOGLE MAPS) -->
     <section class="section map-section">
         <div class="container">
             <h2 class="section-title">Nossa <span>Localização</span></h2>
-            <p class="section-subtitle">Venha nos visitar e conhecer nossa estrutura de atendimento de perto.</p>
+            <p class="section-subtitle">Fácil acesso na Av. da Barreira Grande, 2450 - Vila Bancária, São Paulo - SP. Venha tomar um café e conhecer nossa estrutura!</p>
         </div>
         <iframe class="map-wrapper" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.485985811952!2d-46.5182799585215!3d-23.586897607965515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce67812e8f6241%3A0x47c5edd7d71cea4c!2sAuto%20Escola%20Sergipe!5e0!3m2!1spt-BR!2sbr!4v1783996648895!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
@@ -919,7 +1199,7 @@ Perfeitos!!! Obrigada por tudo!"</p>
             <div class="footer-grid">
                 <div class="footer-brand">
                     <h2>Auto Escola Sergipe</h2>
-                    <p>Sua liberdade começa aqui sobre rodas com segurança e alta aprovação.</p>
+                    <p>Desde 1976 formando condutores com segurança, paciência e alto índice de aprovação na Zona Leste de São Paulo.</p>
                     <span class="detran-badge">CFC CREDENCIADO JUNTO AO DETRAN-SP</span>
                 </div>
                 <div class="footer-box">
@@ -927,8 +1207,8 @@ Perfeitos!!! Obrigada por tudo!"</p>
                     <ul class="footer-links">
                         <li><a href="#">Início</a></li>
                         <li><a href="#aprovados">Nossos Aprovados</a></li>
-                        <li><a href="#depoimentos">Avaliações</a></li>
-                        <li><a href="#servicos">Categorias de Habilitação</a></li>
+                        <li><a href="#depoimentos">Avaliações Google</a></li>
+                        <li><a href="#planos">Planos e Serviços</a></li>
                         <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
                         <li><a href="termos-de-uso.html">Termos de Uso</a></li>
                     </ul>
@@ -949,13 +1229,36 @@ Perfeitos!!! Obrigada por tudo!"</p>
         </div>
     </footer>
 
-    <!-- ÍCONE WHATSAPP FLUTUANTE -->
-    <a href="contato.html" class="whatsapp-float" title="Chamar no WhatsApp">
+    <!-- ÍCONE WHATSAPP FLUTUANTE (DESKTOP) -->
+    <a href="https://wa.me/5511969385261?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20informações%20sobre%20a%20CNH." target="_blank" class="whatsapp-float" title="Chamar no WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <!-- JAVASCRIPT PARA ACORDEÃO DO FAQ -->
+    <!-- BARRA FIXA INFERIOR DE CONVERSÃO (MOBILE) -->
+    <div class="mobile-sticky-cta">
+        <a href="https://wa.me/5511969385261?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20simular%20o%20valor%20da%20minha%20CNH." target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> Simular Valor da CNH no WhatsApp
+        </a>
+    </div>
+
+    <!-- JAVASCRIPT (MENU MOBILE + ACORDEÃO DO FAQ) -->
     <script>
+        // Menu Hambúrguer Mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link no mobile
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Acordeão FAQ
         const faqQuestions = document.querySelectorAll('.faq-question');
 
         faqQuestions.forEach(question => {
